@@ -1,0 +1,10 @@
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/varnishd \
+  -j unix,user=vcache \
+  -F \
+  -a {{ varnish_bind_ip }}:{{ varnish_port }} \
+  -T localhost:6082 \
+  -f /etc/varnish/default.vcl \
+  -S /etc/varnish/secret \
+  -s malloc,{{ varnish_memory }}

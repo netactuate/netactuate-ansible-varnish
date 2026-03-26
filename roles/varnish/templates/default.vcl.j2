@@ -1,0 +1,10 @@
+vcl 4.1;
+
+backend default {
+    .host = "{{ varnish_backend_host }}";
+    .port = "{{ varnish_backend_port }}";
+}
+
+sub vcl_backend_response {
+    set beresp.ttl = 1m;
+}

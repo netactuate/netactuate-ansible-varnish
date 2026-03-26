@@ -1,0 +1,9 @@
+---
+ansible_ssh_extra_args: '-o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ServerAliveCountMax=10'
+
+# IP address Varnish binds to — set to your anycast IP
+varnish_bind_ip: "192.0.2.1"
+varnish_port: 80
+varnish_backend_host: "127.0.0.1"
+varnish_backend_port: 8080
+varnish_memory: "256m"

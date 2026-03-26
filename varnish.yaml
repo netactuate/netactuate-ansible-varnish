@@ -1,0 +1,8 @@
+- name: Deploy Varnish caching frontend on anycast worker nodes
+  hosts: nodes
+  remote_user: ubuntu
+  become: true
+  gather_facts: yes
+  roles:
+    - role: varnish
+      tags: varnish

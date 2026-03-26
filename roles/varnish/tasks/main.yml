@@ -1,0 +1,39 @@
+---
+- name: Install Varnish
+  ansible.builtin.apt:
+    name: varnish
+    state: present
+    update_cache: yes
+
+- name: Ensure systemd override directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/varnish.service.d
+    state: directory
+    mode: "0755"
+
+- name: Deploy Varnish systemd override
+  ansible.builtin.template:
+    src: varnish-override.conf.j2
+    dest: /etc/systemd/system/varnish.service.d/override.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - reload varnish
+
+- name: Deploy Varnish VCL configuration
+  ansible.builtin.template:
+    src: default.vcl.j2
+    dest: /etc/varnish/default.vcl
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - reload varnish
+
+- name: Ensure Varnish is started and enabled
+  ansible.builtin.systemd:
+    name: varnish
+    state: started
+    enabled: yes
+    daemon_reload: yes
